@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolMind AI — Your AI Toolkit</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #18181f;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --accent: #7c5cfc;
+    --accent2: #00e5c0;
+    --text: #f0f0f8;
+    --muted: #888899;
+    --card-bg: #13131a;
+    --pro-glow: rgba(124,92,252,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background:var(--bg); color:var(--text); font-family:'DM Sans', sans-serif; font-size:16px; line-height:1.6; overflow-x:hidden; }
+
+  /* NAV */
+  nav { position:sticky; top:0; z-index:100; background:rgba(10,10,15,0.85); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px; }
+  .logo { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; letter-spacing:-0.5px; }
+  .logo span { color:var(--accent); }
+  .nav-links { display:flex; gap:2rem; align-items:center; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-size:14px; transition:color 0.2s; }
+  .nav-links a:hover { color:var(--text); }
+  .nav-cta { background:var(--accent); color:#fff; border:none; padding:8px 20px; border-radius:8px; font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:opacity 0.2s; }
+  .nav-cta:hover { opacity:0.85; }
+
+  /* HERO */
+  .hero { min-height:90vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:4rem 2rem; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(124,92,252,0.12) 0%, transparent 70%); top:50%; left:50%; transform:translate(-50%,-55%); pointer-events:none; }
+  .hero-badge { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); border-radius:999px; padding:5px 14px; font-size:12px; color:var(--muted); margin-bottom:1.5rem; }
+  .hero-badge-dot { width:6px; height:6px; border-radius:50%; background:var(--accent2); animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  .hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2.8rem,6vw,5.5rem); font-weight:800; line-height:1.05; letter-spacing:-2px; margin-bottom:1.5rem; }
+  .hero h1 .accent { color:var(--accent); }
+  .hero h1 .accent2 { color:var(--accent2); }
+  .hero p { font-size:1.15rem; color:var(--muted); max-width:520px; margin:0 auto 2.5rem; line-height:1.7; }
+  .hero-btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .btn-primary { background:var(--accent); color:#fff; border:none; padding:14px 32px; border-radius:10px; font-size:15px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+  .btn-primary:hover { opacity:0.88; transform:translateY(-1px); }
+  .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border-hover); padding:14px 32px; border-radius:10px; font-size:15px; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+  .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+  .hero-stats { display:flex; gap:3rem; margin-top:4rem; justify-content:center; flex-wrap:wrap; }
+  .stat { text-align:center; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--text); }
+  .stat-label { font-size:12px; color:var(--muted); margin-top:2px; }
+
+  /* SECTION */
+  section { padding:5rem 2rem; max-width:1100px; margin:0 auto; }
+  .section-label { font-size:12px; color:var(--accent); font-weight:500; letter-spacing:2px; text-transform:uppercase; margin-bottom:0.75rem; }
+  .section-title { font-family:'Syne',sans-serif; font-size:clamp(1.8rem,3.5vw,2.8rem); font-weight:800; letter-spacing:-1px; margin-bottom:1rem; }
+  .section-sub { color:var(--muted); font-size:1rem; max-width:480px; line-height:1.7; }
+
+  /* TOOLS GRID */
+  .tools-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-top:3rem; }
+  .tool-card { background:var(--card-bg); padding:1.5rem; transition:background 0.2s; cursor:pointer; position:relative; }
+  .tool-card:hover { background:var(--bg3); }
+  .tool-card.pro-locked::after { content:'PRO'; position:absolute; top:1rem; right:1rem; background:var(--accent); color:#fff; font-size:10px; font-weight:700; padding:3px 8px; border-radius:4px; font-family:'Syne',sans-serif; letter-spacing:1px; }
+  .tool-icon { width:40px; height:40px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:1rem; }
+  .tool-card h3 { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; margin-bottom:6px; }
+  .tool-card p { font-size:13px; color:var(--muted); line-height:1.5; }
+  .tool-tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:4px; margin-top:10px; font-weight:500; }
+  .tag-free { background:rgba(0,229,192,0.12); color:var(--accent2); }
+  .tag-pro { background:rgba(124,92,252,0.15); color:#a78fff; }
+
+  /* TOOL RUNNER */
+  .tool-runner { background:var(--bg2); border:1px solid var(--border); border-radius:20px; margin-top:3rem; overflow:hidden; }
+  .runner-tabs { display:flex; border-bottom:1px solid var(--border); padding:0 1.5rem; overflow-x:auto; gap:0; }
+  .rtab { padding:14px 20px; font-size:13px; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; transition:all 0.2s; font-family:'DM Sans',sans-serif; background:none; border-left:none; border-right:none; border-top:none; }
+  .rtab.active { color:var(--text); border-bottom-color:var(--accent); }
+  .rtab:hover { color:var(--text); }
+  .runner-body { padding:2rem; min-height:300px; }
+  .tool-ui { display:none; }
+  .tool-ui.active { display:block; }
+  .tool-ui label { font-size:13px; color:var(--muted); display:block; margin-bottom:6px; }
+  .tool-ui textarea, .tool-ui input, .tool-ui select {
+    width:100%; background:var(--bg3); border:1px solid var(--border); color:var(--text);
+    border-radius:10px; padding:12px 14px; font-size:14px; font-family:'DM Sans',sans-serif;
+    outline:none; transition:border 0.2s; margin-bottom:1rem;
+  }
+  .tool-ui textarea { min-height:120px; resize:vertical; }
+  .tool-ui textarea:focus, .tool-ui input:focus, .tool-ui select:focus { border-color:var(--accent); }
+  .tool-ui select option { background:var(--bg3); }
+  .run-btn { background:var(--accent); color:#fff; border:none; padding:11px 28px; border-radius:9px; font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:opacity 0.2s; }
+  .run-btn:hover { opacity:0.85; }
+  .run-btn:disabled { opacity:0.5; cursor:not-allowed; }
+  .output-box { margin-top:1.5rem; background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:1.25rem; min-height:80px; }
+  .output-box pre { font-size:13px; font-family:'DM Sans',sans-serif; white-space:pre-wrap; word-break:break-word; color:var(--text); line-height:1.6; }
+  .output-label { font-size:11px; color:var(--muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:1px; }
+  .copy-row { display:flex; justify-content:flex-end; margin-top:8px; }
+  .copy-btn { font-size:12px; padding:5px 12px; border:1px solid var(--border); border-radius:6px; background:none; color:var(--muted); cursor:pointer; font-family:'DM Sans',sans-serif; }
+  .copy-btn:hover { color:var(--text); border-color:var(--border-hover); }
+  .loading-dots::after { content:''; animation:dots 1.2s infinite; }
+  @keyframes dots { 0%{content:'.'} 33%{content:'..'} 66%{content:'...'} }
+  .options-row { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:1rem; }
+  .options-row > div { flex:1; min-width:140px; }
+  .pw-options { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .pw-options label { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); cursor:pointer; }
+  .pw-options input[type=checkbox] { accent-color:var(--accent); width:15px; height:15px; }
+  .word-stats { display:flex; gap:1.5rem; flex-wrap:wrap; margin-bottom:1rem; }
+  .wstat { background:var(--bg3); border:1px solid var(--border); border-radius:8px; padding:10px 16px; text-align:center; flex:1; min-width:80px; }
+  .wstat-num { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:800; }
+  .wstat-label { font-size:11px; color:var(--muted); }
+
+  /* PRICING */
+  .pricing-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem; margin-top:3rem; }
+  .price-card { background:var(--card-bg); border:1px solid var(--border); border-radius:20px; padding:2rem; position:relative; transition:border 0.2s; }
+  .price-card.featured { border-color:var(--accent); background:linear-gradient(135deg, var(--card-bg), rgba(124,92,252,0.05)); }
+  .price-card.featured::before { content:'Most Popular'; position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff; font-size:11px; font-weight:700; padding:4px 14px; border-radius:999px; font-family:'Syne',sans-serif; white-space:nowrap; }
+  .price-name { font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-bottom:1rem; }
+  .price-amount { font-family:'Syne',sans-serif; font-size:3rem; font-weight:800; line-height:1; margin-bottom:0.5rem; }
+  .price-amount span { font-size:1rem; font-weight:400; color:var(--muted); }
+  .price-desc { font-size:13px; color:var(--muted); margin-bottom:1.5rem; }
+  .price-features { list-style:none; display:flex; flex-direction:column; gap:10px; margin-bottom:2rem; }
+  .price-features li { font-size:14px; display:flex; align-items:center; gap:8px; }
+  .price-features li::before { content:''; width:16px; height:16px; border-radius:50%; background:rgba(0,229,192,0.15); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .price-features li.check::before { content:'✓'; color:var(--accent2); font-size:10px; font-weight:700; }
+  .price-features li.cross { color:var(--muted); }
+  .price-features li.cross::before { content:'✕'; color:var(--muted); font-size:10px; background:rgba(255,255,255,0.05); }
+  .price-btn { width:100%; padding:13px; border-radius:10px; font-size:14px; font-weight:500; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; border:none; }
+  .price-btn-outline { background:transparent; border:1px solid var(--border-hover); color:var(--text); }
+  .price-btn-outline:hover { border-color:var(--accent); }
+  .price-btn-fill { background:var(--accent); color:#fff; }
+  .price-btn-fill:hover { opacity:0.85; }
+
+  /* FOOTER */
+  footer { border-top:1px solid var(--border); padding:2rem; text-align:center; }
+  footer p { font-size:13px; color:var(--muted); }
+
+  /* PRO LOCK OVERLAY */
+  .pro-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:999; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+  .pro-overlay.open { display:flex; }
+  .pro-modal { background:var(--bg2); border:1px solid var(--accent); border-radius:20px; padding:2.5rem; max-width:420px; width:90%; text-align:center; }
+  .pro-modal h3 { font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:800; margin-bottom:0.75rem; }
+  .pro-modal p { color:var(--muted); font-size:14px; margin-bottom:1.5rem; }
+  .modal-btns { display:flex; gap:10px; }
+  .modal-close { flex:1; padding:11px; border-radius:9px; border:1px solid var(--border-hover); background:none; color:var(--text); cursor:pointer; font-family:'DM Sans',sans-serif; }
+  .modal-upgrade { flex:1; padding:11px; border-radius:9px; border:none; background:var(--accent); color:#fff; cursor:pointer; font-family:'DM Sans',sans-serif; font-weight:500; }
+
+  @media(max-width:600px) {
+    nav { padding:0 1rem; }
+    .nav-links { display:none; }
+    section { padding:3rem 1rem; }
+    .hero h1 { letter-spacing:-1px; }
+    .hero-stats { gap:1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Tool<span>Mind</span></div>
+  <div class="nav-links">
+    <a href="#tools">Tools</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#try">Try Now</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Get Pro</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span class="hero-badge-dot"></span> AI-powered tools — free to start</div>
+  <h1>All your AI tools<br><span class="accent">one place.</span><br><span class="accent2">Zero hassle.</span></h1>
+  <p>ToolMind gives you a full suite of AI-powered tools — from code generation to content writing. Free forever, Pro for power users.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="document.getElementById('try').scrollIntoView({behavior:'smooth'})">Try for free</button>
+    <button class="btn-outline" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See pricing</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">8+</div><div class="stat-label">AI Tools</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Free to start</div></div>
+    <div class="stat"><div class="stat-num">GPT-4</div><div class="stat-label">Powered</div></div>
+  </div>
+</div>
+
+<!-- TOOLS LIST -->
+<section id="tools">
+  <div class="section-label">What's inside</div>
+  <div class="section-title">Every tool you need</div>
+  <p class="section-sub">Start with free tools. Upgrade when you need more power.</p>
+  <div class="tools-grid">
+    <div class="tool-card" onclick="switchTab('generator')">
+      <div class="tool-icon" style="background:rgba(124,92,252,0.15);">⚡</div>
+      <h3>AI Tool Generator</h3>
+      <p>Describe any tool and AI builds it instantly — HTML, React, or Python.</p>
+      <span class="tool-tag tag-free">Free</span>
+    </div>
+    <div class="tool-card" onclick="switchTab('password')">
+      <div class="tool-icon" style="background:rgba(0,229,192,0.12);">🔐</div>
+      <h3>Password Generator</h3>
+      <p>Strong, random passwords with custom length and symbols.</p>
+      <span class="tool-tag tag-free">Free</span>
+    </div>
+    <div class="tool-card" onclick="switchTab('wordcount')">
+      <div class="tool-icon" style="background:rgba(0,229,192,0.12);">📝</div>
+      <h3>Word Counter</h3>
+      <p>Count words, characters, sentences and reading time instantly.</p>
+      <span class="tool-tag tag-free">Free</span>
+    </div>
+    <div class="tool-card pro-locked" onclick="showProModal()">
+      <div class="tool-icon" style="background:rgba(124,92,252,0.15);">🎨</div>
+      <h3>Image Alt Text Generator</h3>
+      <p>AI-powered alt text for all your images for SEO and accessibility.</p>
+      <span class="tool-tag tag-pro">Pro</span>
+    </div>
+    <div class="tool-card pro-locked" onclick="showProModal()">
+      <div class="tool-icon" style="background:rgba(124,92,252,0.15);">📧</div>
+      <h3>Email Writer</h3>
+      <p>Professional emails in seconds — cold outreach, replies, follow-ups.</p>
+      <span class="tool-tag tag-pro">Pro</span>
+    </div>
+    <div class="tool-card pro-locked" onclick="showProModal()">
+      <div class="tool-icon" style="background:rgba(124,92,252,0.15);">💻</div>
+      <h3>Code Explainer</h3>
+      <p>Paste any code and get a clear explanation in plain English.</p>
+      <span class="tool-tag tag-pro">Pro</span>
+    </div>
+    <div class="tool-card pro-locked" onclick="showProModal()">
+      <div class="tool-icon" style="background:rgba(124,92,252,0.15);">🔍</div>
+      <h3>SEO Meta Generator</h3>
+      <p>Generate title tags, meta descriptions, and keywords for any page.</p>
+      <span class="tool-tag tag-pro">Pro</span>
+    </div>
+    <div class="tool-card pro-locked" onclick="showProModal()">
+      <div class="tool-icon" style="background:rgba(124,92,252,0.15);">📄</div>
+      <h3>PDF Summarizer</h3>
+      <p>Upload any PDF and get a clean, concise summary in seconds.</p>
+      <span class="tool-tag tag-pro">Pro</span>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TOOL RUNNER -->
+<section id="try" style="padding-top:0;">
+  <div class="section-label">Try it now</div>
+  <div class="section-title">Live demo</div>
+  <p class="section-sub">No signup needed. Just pick a tool and go.</p>
+  <div class="tool-runner">
+    <div class="runner-tabs">
+      <button class="rtab active" onclick="switchTab('generator')">AI Tool Generator</button>
+      <button class="rtab" onclick="switchTab('password')">Password Generator</button>
+      <button class="rtab" onclick="switchTab('wordcount')">Word Counter</button>
+    </div>
+    <div class="runner-body">
+
+      <!-- AI TOOL GENERATOR -->
+      <div class="tool-ui active" id="ui-generator">
+        <label>Describe the tool you want to build</label>
+        <textarea id="gen-prompt" placeholder="e.g. A BMI calculator with height and weight inputs and a result card..."></textarea>
+        <div class="options-row">
+          <div>
+            <label>Output type</label>
+            <select id="gen-type">
+              <option value="html">HTML (standalone)</option>
+              <option value="react">React component</option>
+              <option value="python">Python script</option>
+            </select>
+          </div>
+          <div>
+            <label>Style</label>
+            <select id="gen-style">
+              <option value="clean">Clean / minimal</option>
+              <option value="dark">Dark theme</option>
+              <option value="colorful">Colorful</option>
+            </select>
+          </div>
+        </div>
+        <button class="run-btn" id="gen-btn" onclick="runGenerator()">Generate tool</button>
+        <div class="output-box" id="gen-output" style="display:none;">
+          <div class="output-label">Generated code</div>
+          <pre id="gen-result"></pre>
+          <div class="copy-row"><button class="copy-btn" onclick="copyOutput('gen-result')">Copy code</button></div>
+        </div>
+      </div>
+
+      <!-- PASSWORD GENERATOR -->
+      <div class="tool-ui" id="ui-password">
+        <label>Password length</label>
+        <input type="range" min="8" max="64" value="16" id="pw-length" oninput="updatePwLen(this.value)" style="margin-bottom:0.5rem;">
+        <div style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Length: <span id="pw-len-val">16</span></div>
+        <div class="pw-options">
+          <label><input type="checkbox" id="pw-upper" checked> Uppercase (A-Z)</label>
+          <label><input type="checkbox" id="pw-lower" checked> Lowercase (a-z)</label>
+          <label><input type="checkbox" id="pw-num" checked> Numbers (0-9)</label>
+          <label><input type="checkbox" id="pw-sym" checked> Symbols (!@#$)</label>
+        </div>
+        <button class="run-btn" onclick="generatePassword()">Generate password</button>
+        <div class="output-box" id="pw-output" style="display:none;">
+          <div class="output-label">Your password</div>
+          <pre id="pw-result" style="font-size:1.1rem; letter-spacing:2px;"></pre>
+          <div class="copy-row"><button class="copy-btn" onclick="copyOutput('pw-result')">Copy password</button></div>
+        </div>
+      </div>
+
+      <!-- WORD COUNTER -->
+      <div class="tool-ui" id="ui-wordcount">
+        <label>Paste your text below</label>
+        <textarea id="wc-text" placeholder="Start typing or paste your content here..." oninput="countWords()" style="min-height:150px;"></textarea>
+        <div class="word-stats">
+          <div class="wstat"><div class="wstat-num" id="wc-words">0</div><div class="wstat-label">Words</div></div>
+          <div class="wstat"><div class="wstat-num" id="wc-chars">0</div><div class="wstat-label">Characters</div></div>
+          <div class="wstat"><div class="wstat-num" id="wc-sentences">0</div><div class="wstat-label">Sentences</div></div>
+          <div class="wstat"><div class="wstat-num" id="wc-read">0</div><div class="wstat-label">Min read</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label">Pricing</div>
+  <div class="section-title">Simple, honest pricing</div>
+  <p class="section-sub">Start free. Upgrade when you're ready.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name">Free</div>
+      <div class="price-amount">$0 <span>/ forever</span></div>
+      <div class="price-desc">Perfect for trying out ToolMind.</div>
+      <ul class="price-features">
+        <li class="check">AI Tool Generator</li>
+        <li class="check">Password Generator</li>
+        <li class="check">Word Counter</li>
+        <li class="check">5 AI requests/day</li>
+        <li class="cross">Pro tools (5 tools)</li>
+        <li class="cross">Unlimited requests</li>
+        <li class="cross">Priority support</li>
+      </ul>
+      <button class="price-btn price-btn-outline" onclick="document.getElementById('try').scrollIntoView({behavior:'smooth'})">Start for free</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-name">Pro</div>
+      <div class="price-amount">$9 <span>/ month</span></div>
+      <div class="price-desc">For power users who need everything.</div>
+      <ul class="price-features">
+        <li class="check">Everything in Free</li>
+        <li class="check">All 8+ AI tools</li>
+        <li class="check">Unlimited requests</li>
+        <li class="check">Faster response</li>
+        <li class="check">Email Writer</li>
+        <li class="check">Code Explainer</li>
+        <li class="check">Priority support</li>
+      </ul>
+      <button class="price-btn price-btn-fill" onclick="window.open('https://gumroad.com','_blank')">Get Pro — $9/mo</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Lifetime</div>
+      <div class="price-amount">$29 <span>/ once</span></div>
+      <div class="price-desc">Pay once, use forever.</div>
+      <ul class="price-features">
+        <li class="check">Everything in Pro</li>
+        <li class="check">Lifetime updates</li>
+        <li class="check">All future tools</li>
+        <li class="check">No recurring fee</li>
+        <li class="check">License key</li>
+        <li class="check">Discord community</li>
+        <li class="check">1-on-1 onboarding</li>
+      </ul>
+      <button class="price-btn price-btn-outline" onclick="window.open('https://gumroad.com','_blank')">Get Lifetime — $29</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="margin-bottom:1rem;">Tool<span style="color:var(--accent);">Mind</span></div>
+  <p>Built with ❤️ · Powered by Claude AI · &copy; 2025 ToolMind</p>
+</footer>
+
+<!-- PRO MODAL -->
+<div class="pro-overlay" id="pro-overlay" onclick="closeModal(event)">
+  <div class="pro-modal">
+    <h3>🔒 Pro Feature</h3>
+    <p>This tool is available on the Pro plan. Upgrade for $9/month and unlock all 8+ tools with unlimited requests.</p>
+    <div class="modal-btns">
+      <button class="modal-close" onclick="document.getElementById('pro-overlay').classList.remove('open')">Maybe later</button>
+      <button class="modal-upgrade" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'}); document.getElementById('pro-overlay').classList.remove('open')">See pricing</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // TAB SWITCHING
+  function switchTab(id) {
+    document.querySelectorAll('.rtab').forEach((t,i) => {
+      t.classList.toggle('active', ['generator','password','wordcount'][i] === id);
+    });
+    document.querySelectorAll('.tool-ui').forEach(u => u.classList.remove('active'));
+    document.getElementById('ui-'+id).classList.add('active');
+    document.getElementById('try').scrollIntoView({behavior:'smooth'});
+  }
+
+  // PRO MODAL
+  function showProModal() { document.getElementById('pro-overlay').classList.add('open'); }
+  function closeModal(e) { if(e.target.id==='pro-overlay') document.getElementById('pro-overlay').classList.remove('open'); }
+
+  // COPY
+  function copyOutput(id) {
+    const text = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = event.target;
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = btn.textContent.includes('password') ? 'Copy password' : 'Copy code', 2000);
+    });
+  }
+
+  // PASSWORD GENERATOR
+  function updatePwLen(v) { document.getElementById('pw-len-val').textContent = v; }
+  function generatePassword() {
+    const len = +document.getElementById('pw-length').value;
+    const upper = document.getElementById('pw-upper').checked;
+    const lower = document.getElementById('pw-lower').checked;
+    const num = document.getElementById('pw-num').checked;
+    const sym = document.getElementById('pw-sym').checked;
+    let chars = '';
+    if(upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    if(lower) chars += 'abcdefghijklmnopqrstuvwxyz';
+    if(num) chars += '0123456789';
+    if(sym) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    if(!chars) { alert('Select at least one option'); return; }
+    let pw = '';
+    for(let i=0;i<len;i++) pw += chars[Math.floor(Math.random()*chars.length)];
+    document.getElementById('pw-result').textContent = pw;
+    document.getElementById('pw-output').style.display = 'block';
+  }
+
+  // WORD COUNTER
+  function countWords() {
+    const text = document.getElementById('wc-text').value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+    const chars = text.length;
+    const sentences = text.trim() ? (text.match(/[.!?]+/g)||[]).length || 1 : 0;
+    const readTime = Math.max(1, Math.ceil(words/200));
+    document.getElementById('wc-words').textContent = words;
+    document.getElementById('wc-chars').textContent = chars;
+    document.getElementById('wc-sentences').textContent = sentences;
+    document.getElementById('wc-read').textContent = readTime;
+  }
+
+  // AI TOOL GENERATOR
+  async function runGenerator() {
+    const prompt = document.getElementById('gen-prompt').value.trim();
+    if(!prompt) return;
+    const type = document.getElementById('gen-type').value;
+    const style = document.getElementById('gen-style').value;
+    const btn = document.getElementById('gen-btn');
+    const output = document.getElementById('gen-output');
+    const result = document.getElementById('gen-result');
+    btn.disabled = true;
+    btn.textContent = 'Generating';
+    btn.classList.add('loading-dots');
+    output.style.display = 'block';
+    result.textContent = 'Building your tool...';
+    const styleNote = style==='dark'?'dark theme with dark backgrounds':style==='colorful'?'colorful vibrant UI':'clean minimal white UI';
+    const typeNote = type==='react'?'React functional component, no external imports':type==='python'?'Python CLI script':'single self-contained HTML file with CSS and JS inline';
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:3000,
+          system:`You are an expert developer. Return ONLY raw code, no markdown, no backticks, no explanation. Output type: ${typeNote}. Style: ${styleNote}. Make it fully functional.`,
+          messages:[{role:'user', content:`Build this tool: ${prompt}`}]
+        })
+      });
+      const data = await res.json();
+      let code = data.content?.map(b=>b.text||'').join('') || 'Error: No response';
+      code = code.replace(/^```[a-z]*\n?/i,'').replace(/\n?```$/i,'').trim();
+      result.textContent = code;
+    } catch(e) {
+      result.textContent = 'Error: ' + e.message;
+    }
+    btn.disabled = false;
+    btn.textContent = 'Generate tool';
+    btn.classList.remove('loading-dots');
+  }
+</script>
+</body>
+</html>
